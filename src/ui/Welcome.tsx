@@ -370,7 +370,7 @@ export function Welcome({
             ClaimPilot <b>AI</b>
           </span>
         </a>
-        <a href="https://github.com/DevEnthusiast027/claimpilot-ai">
+        <a href="https://github.com/Arush0812/claimpilot-ai">
           <Github aria-hidden="true" /> Source code
         </a>
         <a href="/privacy.html">Privacy Policy</a>
