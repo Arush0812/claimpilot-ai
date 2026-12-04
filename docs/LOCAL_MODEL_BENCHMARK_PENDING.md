@@ -1,0 +1,3 @@
+# Local model evaluation
+
+Live results are pending. Settings → AI diagnostics → Run local benchmark runs the 22 synthetic notes in `fixtures/note-benchmark.json` with `ONLY_ON_DEVICE`. Each request passes through the production Firebase adapter and the normal quotation checks. The downloadable report records observed source, validated responses, elapsed time, exact serial/date agreement and unsupported exact dates. Invalid output counts as a failed validation. Configuration, attestation or model failures stop the run. No customer records are selected. Record Chrome version, model identity, OS, date and whether initialization required a download alongside the report. Unit and browser mocks do not supply benchmark scores.
