@@ -112,6 +112,9 @@ test("sample keyboard evidence is reversible, PDF is readable and the shell reop
     .fill("Please review this sample keyboard and its evidence.");
   const down = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export PDF" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: /Packet exported/ }),
+  ).toBeVisible();
   const pdf = await down,
     filename = info.outputPath("keyboard.pdf");
   await pdf.saveAs(filename);
@@ -139,9 +142,6 @@ test("sample keyboard evidence is reversible, PDF is readable and the shell reop
     expect(output).toContain(str);
   expect(doc.numPages).toBeLessThanOrEqual(3);
   await doc.destroy();
-  await expect(
-    page.getByRole("status").filter({ hasText: /Packet exported/ }),
-  ).toBeVisible();
   await page.reload();
   await expect(page.getByLabel("Cover letter")).toHaveValue(/sample keyboard/);
   await page.getByRole("button", { name: "Evidence", exact: true }).click();
